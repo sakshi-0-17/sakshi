@@ -1,0 +1,164 @@
+.common-bg{
+    background-color: blueviolet;
+}
+.gap{
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+.tree-section {
+  background: #fff;
+  padding: 60px 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* Title */
+h2 {
+  font-weight: 700;
+  margin-bottom: 60px;
+}
+
+/* Vertical tree */
+.tree {
+  position: relative;
+}
+
+/* Main vertical line (tree trunk) */
+.tree::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #0d6efd, #4dabf7);
+  transform: translateX(-50%);
+}
+
+/* Node */
+.node {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #0d6efd, #4dabf7);
+  color:bg-danger-subtle;
+  padding: 15px 20px;
+  border-radius: 12px;
+  min-width: 220px;
+  box-shadow: 0 10px 25px rgba(13,110,253,0.3);
+  transition: 0.4s;
+}
+
+/* Hover */
+.node:hover {
+  transform: scale(1.05);
+}
+
+/* Branch container */
+.branch {
+  position: relative;
+  margin: 40px 0;
+}
+
+/* Horizontal branch lines */
+.branch::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 50%;
+  height: 3px;
+  background: #6ea8fe;
+}
+
+.branch.left::before {
+  right: 50%;
+}
+
+.branch.right::before {
+  left: 50%;
+}
+
+/* Align left/right */
+.branch.left {
+  text-align: right;
+  padding-right: 55%;
+}
+
+.branch.right {
+  text-align: left;
+  padding-left: 55%;
+}
+
+/* Sub branch */
+.sub-branch {
+  margin-top: 20px;
+  position: relative;
+}
+
+/* small connector */
+.sub-branch::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  width: 3px;
+  height: 20px;
+  background: #6ea8fe;
+  transform: translateX(-50%);
+}
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.node {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .tree::before {
+    left: 20px;
+  }
+
+  .branch.left,
+  .branch.right {
+    padding: 0 0 0 40px;
+    text-align: left;
+  }
+
+  .branch::before {
+    left: 20px;
+    width: 20px;
+  }
+}
+
+.common-bg {
+  background-color: #0d6efd;
+}
+
+.gap {
+  padding: 60px 0;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  transition: 0.3s;
+}
+
+.tree .node {
+  background: #0d6efd;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+iframe {
+  border-radius: 10px;
+}
+
+    
